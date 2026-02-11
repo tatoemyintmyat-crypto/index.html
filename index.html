@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cyber AI Culture Companion</title>
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(135deg,#0f0f1a,#1a0033);
+    font-family:Arial;
+    color:#00f7ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.container{
+    width:650px;
+    background:#111;
+    border-radius:20px;
+    box-shadow:0 0 40px #00f7ff;
+    padding:20px;
+}
+h1{
+    text-align:center;
+    text-shadow:0 0 15px #00f7ff;
+}
+select,input,button{
+    padding:10px;
+    border-radius:10px;
+    border:none;
+    font-size:14px;
+}
+#chat{
+    height:320px;
+    overflow-y:auto;
+    background:#000;
+    margin:15px 0;
+    padding:10px;
+    border-radius:15px;
+}
+.user{color:#ff00ff;}
+.ai{color:#00f7ff;}
+button{
+    background:#ff00ff;
+    color:white;
+    cursor:pointer;
+}
+button:hover{
+    background:#00f7ff;
+    color:black;
+}
+.controls{
+    display:flex;
+    gap:10px;
+}
+.footer{
+    text-align:center;
+    font-size:12px;
+    opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>⚡ Cyber Culture AI ⚡</h1>
+
+<select id="personality">
+<option value="nex">NEX-07 (Guide Unit)</option>
+<option value="cyra">CYRA-X (Analyst AI)</option>
+<option value="orbit">ORBIT-9 (Street Node)</option>
+</select>
+
+<div id="chat"></div>
+
+<div class="controls">
+<input type="text" id="input" placeholder="Ask about culture, AI, future..." style="flex:1;">
+<button onclick="send()">Send</button>
+<button onclick="voice()">🎤</button>
+</div>
+
+<div class="footer">
+Cyberpunk Culture Quest Project
+</div>
+
+</div>
+
+<script>
+
+function generateReply(input, personality){
+    input = input.toLowerCase();
+
+    let topicReply = "";
+
+    if(input.includes("culture")){
+        topicReply = "Culture is the identity of people — their traditions, language, food, art and values. In a cyberpunk future, culture evolves but never disappears.";
+    }
+    else if(input.includes("ai")){
+        topicReply = "Artificial Intelligence is technology that can think, learn and assist humans. In our project, AI helps preserve and evolve culture.";
+    }
+    else if(input.includes("future")){
+        topicReply = "The future will blend technology and humanity. Smart cities, digital art and cultural fusion will define the next era.";
+    }
+    else if(input.includes("technology")){
+        topicReply = "Technology shapes how we live, communicate and preserve traditions. In cyberpunk worlds, it enhances culture instead of replacing it.";
+    }
+    else if(input.includes("history")){
+        topicReply = "History is the foundation of culture. Even in advanced futures, history guides identity and innovation.";
+    }
+    else if(input.includes("festival")){
+        topicReply = "Festivals celebrate identity. In a cyberpunk world, festivals may use holograms, neon lights and AI music while keeping traditions alive.";
+    }
+    else{
+        topicReply = "That is an interesting question. In a cyberpunk cultural world, technology and tradition interact in unique ways.";
+    }
+
+    if(personality === "nex"){
+        return "NEX-07 online. " + topicReply + " I am here to guide you through cultural evolution.";
+    }
+
+    if(personality === "cyra"){
+        return "CYRA-X analysis complete. " + topicReply + " Cultural systems must adapt to technological acceleration.";
+    }
+
+    if(personality === "orbit"){
+        return "ORBIT-9 connected. " + topicReply + " Neon streets never forget their roots.";
+    }
+}
+
+function send(){
+    const inputField = document.getElementById("input");
+    const chat = document.getElementById("chat");
+    const personality = document.getElementById("personality").value;
+    const text = inputField.value;
+
+    if(text.trim()==="") return;
+
+    chat.innerHTML += `<p class="user"><b>You:</b> ${text}</p>`;
+
+    const reply = generateReply(text, personality);
+
+    chat.innerHTML += `<p class="ai"><b>AI:</b> ${reply}</p>`;
+
+    chat.scrollTop = chat.scrollHeight;
+
+    speak(reply);
+    inputField.value="";
+}
+
+function voice(){
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang="en-US";
+    recognition.start();
+    recognition.onresult=function(event){
+        document.getElementById("input").value = event.results[0][0].transcript;
+        send();
+    }
+}
+
+function speak(text){
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.rate=1;
+    speech.pitch=1;
+    window.speechSynthesis.speak(speech);
+}
+
+</script>
+
+</body>
+</html>
